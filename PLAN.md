@@ -36,7 +36,7 @@
 
 Маленький шаг, чтобы main стал зелёным и было куда коммитить.
 
-- `go mod init github.com/<org>/rra-docs`, Go 1.23+.
+- `go mod init github.com/codemonstersteam/rra-docs`, Go 1.23+.
 - Раскладка: `cmd/rra-docs/` (точка входа), `internal/slice/<name>/` (слайсы),
   `internal/io/` (автономные I/O-объекты), `internal/domain/` (сообщения).
 - CLI-роутер (stdlib `flag` + subcommand switch; без тяжёлых фреймворков).

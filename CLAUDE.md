@@ -30,11 +30,11 @@ E0 — каркас репозитория: `go mod init`, CLI-роутер, CI 
 - Роль контракта для CLI играют `api-specification/cli.md` + `report.schema.json`.
 - Формулы читаемости (L1) реализуются нативно на Go, без Python-зависимости.
 - I/O изолирован в объектах `RepoStore` / `LinterRunner` / `LLMClient` / `ReportSink`.
+- Go-модуль: `github.com/codemonstersteam/rra-docs` (орг — codemonstersteam).
 
 ## Открытые вопросы
 
 - CLI-фреймворк: stdlib `flag` vs cobra (склоняемся к stdlib).
-- Org/namespace Go-модуля (`go mod init github.com/<org>/rra-docs`).
 
 ## Фрейм работы с агентом
 

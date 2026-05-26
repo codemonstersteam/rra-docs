@@ -194,11 +194,15 @@ pre-commit и CI: `0` — все JTBD прошли; `1` — есть прова�
 
 ## Связь с другими репозиториями RRA
 
+Все репозитории — под [github.com/codemonstersteam](https://github.com/codemonstersteam/):
+
 - **`rationaldev`** — зонтичная концепция RRA, оба критерия, стратегия итераций.
 - **`rra-docs`** (этот репозиторий) — критерий №2 как самостоятельный продукт.
+  [github.com/codemonstersteam/rra-docs](https://github.com/codemonstersteam/rra-docs)
 - **`rra-audit-repo`** — точка входа полного аудита (критерий №1: I/O-граница по
   языкам) + оркестрация. Потребляет `rra-docs` как библиотеку/подкоманду для
   критерия №2 и делит с ним источник истины по L6.
+  [github.com/codemonstersteam/rra-audit-repo](https://github.com/codemonstersteam/rra-audit-repo)
 
 ## Что дальше
 
