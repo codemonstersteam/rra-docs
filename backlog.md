@@ -37,11 +37,17 @@ CLI-роутер, `rra-docs version`, CI на PR (`vet` + `test` + `gofmt`).
 | S3 | `jtbd-presence` | `jtbd` | L4 | — |
 | S4 | `style` | `style` | L2 | LinterRunner |
 | S5 | `jtbd-fitness` | `fitness` | L5 | LLMClient |
-| S6 | `consistency` | `consistency` | L6 | — |
+| S6 | `consistency` | `consistency` | L6a/L6b | — |
 | S7 | `audit` | `audit` | L1–L6 | — |
+| S8 | `consistency --semantic` | (флаг S6, поздний) | L6c | LLMClient |
 
 Каждый тикет — отдельная ветка/PR, восходящая реализация, юнит-тесты по формуле
 на конструкторы и логику, Gherkin зелёный для своей подкоманды.
+
+S6 — детерминированный: извлекает проверяемые утверждения из доки и сверяет с
+ФС/кодом (работает на любой репе; дисциплина-сверка degrade-ит в `N/A`, если
+`intent`/`messages`/`contracts-graph` отсутствуют). LLM появляется только в
+базовом S5 и опциональном позднем S8.
 
 ## E10. Эталонные фикстуры
 

@@ -10,7 +10,8 @@
 Принцип нарезки из всех трёх скиллов: **один внешний вход = один slice = один
 тикет = одна ветка = один PR**. Внешний вход у `rra-docs` — CLI-подкоманда.
 Семь подкоманд → семь слайсов → семь маленьких шагов реализации, каждый из
-которых даёт работающую команду.
+которых даёт работающую команду. Плюс один поздний тикет (S8) — флаг-расширение
+семантического тира L6, не новая подкоманда.
 
 ---
 
@@ -102,8 +103,8 @@ Gherkin хотя бы раз, `.feature`-файлы покрывают семь 
 - `intent.md`, `slices.md` (таблица семи слайсов),
 - `messages.md` — каталог доменных структур (поля неэкспортируемые,
   создаются конструкторами): `AuditTarget`, `MarkdownDoc`, `ReadabilityScore`,
-  `StyleFindings`, `StructureReport`, `JTBDCard`, `JTBDResult`, `Report`,
-  `Violation`, `Error`;
+  `StyleFindings`, `StructureReport`, `JTBDCard`, `JTBDResult`, `Claim`,
+  `DriftFinding`, `Report`, `Violation`, `Error`;
 - `slices/01..07-*.md` — дерево модулей, контракты, антецеденты/консеквенты,
   таблица `## Gherkin-mapping`, таблица юнит-тестов по формуле;
 - `infrastructure.md` — CLI-роутер + автономные I/O-объекты;
@@ -131,15 +132,23 @@ Gherkin хотя бы раз, `.feature`-файлы покрывают семь 
 | S3 | `jtbd-presence` | `rra-docs jtbd` | L4 | — | `matchHeadings`, `buildJTBDCard` (×4 потребителя) |
 | S4 | `style` | `rra-docs style` | L2 | LinterRunner | `aggregateFindings` |
 | S5 | `jtbd-fitness` | `rra-docs fitness` | L5 | LLMClient | `buildJTBDPrompt`, `scoreFitness` |
-| S6 | `consistency` | `rra-docs consistency` | L6 | — (LLMClient уже есть) | `buildConsistencyPrompt`, `diffSpecs` |
+| S6 | `consistency` | `rra-docs consistency` | L6a/L6b | — | `extractClaims`, `verifyAgainstRepo`, `diffSpecs` |
 | S7 | `audit` | `rra-docs audit` | L1–L6 | — | `shortCircuit` (дешёвое-первым), `mergeJTBD` |
+| S8 | `consistency --semantic` | расширение S6 (поздний тикет) | L6c | LLMClient | `buildClaimPrompt`, `judgePair` |
 
 S1 первым: ставит `RepoStore` + `ReportSink` + схему отчёта на простейшем слое
 (наличие файлов). S2–S3 — чистая логика, ноль новых интеграций. S4 добавляет
-`LinterRunner`. S5 добавляет `LLMClient`, S6 переиспользует его. S7 собирает
-пайплайн из **уже протестированных** логических модулей (не вызывает головы
-других слайсов — переиспользует их листья), реализует short-circuit «не звать
-LLM, если L4 упал» и правило «четыре score, не усредняем».
+`LinterRunner`. **S5 — единственный базовый слайс с LLM** (`LLMClient`). S6
+детерминированный: извлекает проверяемые утверждения из доки (ссылки, пути,
+fenced-команды, зависимости, env, подкоманды) и сверяет их с ФС/кодом —
+LLMClient ему не нужен; работает на произвольной репе и degrade-ит дисциплина-
+сверку (`intent`/`messages`/`contracts-graph`) в `N/A`, если файлов нет. S7
+собирает пайплайн из **уже протестированных** логических модулей (не вызывает
+головы других слайсов — переиспользует их листья), реализует short-circuit «не
+звать LLM, если L4 упал» и правило «четыре score, не усредняем». S8 (поздний,
+опциональный) добавляет семантический LLM-тир L6 за флагом `--semantic`:
+строго ограниченный (извлечь утверждение → механически проверить, либо судить
+предъявленную пару), никакого «прочитай весь репозиторий».
 
 ### Пример дерева модулей слайса S2 `readability` (Шаг 3)
 
@@ -190,7 +199,8 @@ runReadability(req) -> Result<Report, Error>:                # головной 
 
 ## Принципы (общие для всех шагов)
 
-- Дешёвое-первым: L1/L3/L4 (ноль интеграций) до L2 (subprocess) до L5/L6 (LLM).
+- Дешёвое-первым: L1/L3/L4 и ядро L6 (ноль интеграций) → L2 (subprocess) →
+  L5 и семантический тир L6c (LLM). LLM зовётся только там, где дёшево нельзя.
 - Каждый слайс самостоятельно ценен и запускается отдельной подкомандой.
 - `rra-docs` подчиняется правилу «остановиться и сообщить»: при противоречии в
   спецификации — стоп, не «реализуем как-нибудь».
