@@ -116,8 +116,16 @@ rra-docs check       <path> --semantic # + тир D (LLM): семантичес�
 | I/O-объект | Зависимость (скрыта внутри) | Используют |
 |---|---|---|
 | `RepoStore` | ФС / git (чтение файлов пакета) | все |
-| `LLMClient` | Anthropic API | тир D (`--semantic`) |
+| `LLMClient` | LLM (Anthropic native / OpenAI-совместимый) | тир D (`--semantic`) |
 | `ReportSink` | stdout / файл | все |
+
+**LLM-провайдеры (провайдер-агностично).** `LLMClient` скрывает провайдера: за
+одним доменным методом два адаптера — `anthropic` (по умолчанию: нативный Claude,
+prompt caching) и `openai` (любой OpenAI-совместимый эндпоинт через
+`--llm-base-url`: OpenAI, Azure, шлюзы OpenRouter/Together/Groq, локальные
+Ollama/vLLM/LM Studio). Конфиг: `--llm-provider`, `--llm-base-url`, `--llm-model`;
+ключ из env. Логика видит только доменный метод; ошибки любого провайдера
+маппятся в `llm_*`-коды. Подробнее — `rationaldev` ADR 0001 «LLM provider-agnostic».
 
 `rra-docs check .` на самом `rra-docs` обязан проходить (он ведётся по дисциплине).
 

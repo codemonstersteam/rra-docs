@@ -45,7 +45,8 @@ README и Gherkin-сценариев. У CLI роль контракта игр�
 Ветка `feat/contract`.
 
 - `api-specification/cli.md` — четыре подкоманды + флаг `--semantic`, флаги
-  (`--slice`, `--format`, `--out`), коды возврата `0/1/2`.
+  (`--slice`, `--format`, `--out`, `--llm-provider`, `--llm-base-url`,
+  `--llm-model`), коды возврата `0/1/2`.
 - `api-specification/report.schema.json` — нарушения по группам (A наличие / B
   форма / C согласованность / D семантика) с `file:line` и причиной.
 - README раздел **«Карта режимов отказа»**:
@@ -81,7 +82,7 @@ LLM-эндпоинта**. На каждую подкоманду — happy + с�
 | Объект | Скрывает | Контракт |
 |---|---|---|
 | `RepoStore` | ФС/git | `ReadDesignPackage(AuditTarget) -> (DesignPackage, error)`, `ReadFeatures(AuditTarget) -> ([]GherkinScenario, error)` |
-| `LLMClient` | Anthropic API | `Judge(SemanticPrompt) -> (SemanticVerdict, error)` |
+| `LLMClient` | LLM: Anthropic native / OpenAI-совм. (ADR 0001) | `Judge(SemanticPrompt) -> (SemanticVerdict, error)` |
 | `ReportSink` | stdout/файл | `Write(Report) -> error` |
 
 ### Слайсы
