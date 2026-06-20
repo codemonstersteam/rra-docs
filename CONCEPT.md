@@ -5,7 +5,7 @@
 > Детерминированное ядро + опциональный LLM-тир на семантику.
 
 Часть продукта **Rational Repository Auditor (RRA)**. Зонтичная концепция и оба
-критерия — в репозитории `rationaldev`. `rra-docs` проверяет **документационную
+критерия — в репозитории `rra`. `rra-docs` проверяет **документационную
 сторону** рациональной дисциплины из скиллов `program-design`, `component-tests`,
 `program-implementation`. Кодовая сторона (I/O-граница) — `rra-audit-repo`.
 Вместе они образуют полный гейт дисциплины.
@@ -125,7 +125,7 @@ prompt caching) и `openai` (любой OpenAI-совместимый эндпо
 `--llm-base-url`: OpenAI, Azure, шлюзы OpenRouter/Together/Groq, локальные
 Ollama/vLLM/LM Studio). Конфиг: `--llm-provider`, `--llm-base-url`, `--llm-model`;
 ключ из env. Логика видит только доменный метод; ошибки любого провайдера
-маппятся в `llm_*`-коды. Подробнее — `rationaldev` ADR 0001 «LLM provider-agnostic».
+маппятся в `llm_*`-коды. Подробнее — `rra` ADR 0001 «LLM provider-agnostic».
 
 `rra-docs check .` на самом `rra-docs` обязан проходить (он ведётся по дисциплине).
 
@@ -133,7 +133,7 @@ Ollama/vLLM/LM Studio). Конфиг: `--llm-provider`, `--llm-base-url`, `--llm
 
 Все репозитории — под [github.com/codemonstersteam](https://github.com/codemonstersteam/):
 
-- **`rationaldev`** — зонтичная концепция RRA, оба критерия, стратегия итераций.
+- **`rra`** — зонтичная концепция RRA, оба критерия, стратегия итераций.
 - **`rra-docs`** (этот репозиторий) — гейт соответствия дисциплине (докум. сторона).
 - **`rra-audit-repo`** — критерий №1 (I/O-граница по языкам) + точка входа; делит
   с `rra-docs` источник истины `contracts-graph.md`.

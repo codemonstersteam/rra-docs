@@ -35,7 +35,7 @@ E0 — каркас: `go mod init github.com/codemonstersteam/rra-docs`, CLI-р�
 - Источник требований — сами скиллы в `skills/`.
 - I/O изолирован в `RepoStore` / `LLMClient` / `ReportSink`.
 - LLM провайдер-агностичен: `anthropic` (дефолт) / `openai` (любой OpenAI-совм.
-  эндпоинт через `--llm-base-url`). См. `rationaldev` ADR 0001.
+  эндпоинт через `--llm-base-url`). См. `rra` ADR 0001.
 
 ## Открытые вопросы
 
